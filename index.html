@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quiz Từ Vựng</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #eef2f3;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.option {
+    margin: 10px;
+    padding: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #ccc;
+}
+
+.correct {
+    background: #4CAF50;
+    color: white;
+}
+
+.wrong {
+    background: #f44336;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎮 Quiz Từ Vựng</h2>
+
+    <button onclick="startQuiz(1)">English → Vietnamese</button>
+    <button onclick="startQuiz(2)">Vietnamese → English</button>
+
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <p id="result"></p>
+    <p id="explain"></p>
+</div>
+
+<script>
+var vocab = [
+    {en:"independent", vi:"độc lập"},
+    {en:"reliable", vi:"đáng tin cậy"},
+    {en:"dependent", vi:"phụ thuộc"},
+    {en:"handle", vi:"xử lý"},
+    {en:"enthusiasm", vi:"sự nhiệt tình"},
+    {en:"limit", vi:"giới hạn"},
+    {en:"immerse", vi:"đắm mình"},
+    {en:"participant", vi:"người tham gia"},
+    {en:"hard-working", vi:"chăm chỉ"},
+    {en:"stubborn", vi:"bướng bỉnh"},
+    {en:"excel", vi:"xuất sắc"},
+    {en:"commitment", vi:"sự cam kết"},
+    {en:"recognise", vi:"nhận ra"},
+    {en:"succeed", vi:"thành công"},
+    {en:"approach", vi:"tiếp cận"}
+];
+
+var mode = 1;
+var current = {};
+var correctAnswer = "";
+
+function startQuiz(m) {
+    mode = m;
+    nextQuestion();
+}
+
+function nextQuestion() {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("explain").innerHTML = "";
+
+    current = vocab[Math.floor(Math.random() * vocab.length)];
+
+    if (mode === 1) {
+        correctAnswer = current.vi;
+        document.getElementById("question").innerHTML = current.en;
+    } else {
+        correctAnswer = current.en;
+        document.getElementById("question").innerHTML = current.vi;
+    }
+
+    var options = [correctAnswer];
+
+    while (options.length < 4) {
+        var rand = vocab[Math.floor(Math.random() * vocab.length)];
+        var opt = (mode === 1) ? rand.vi : rand.en;
+        if (options.indexOf(opt) === -1) {
+            options.push(opt);
+        }
+    }
+
+    options.sort(function() { return Math.random() - 0.5; });
+
+    var html = "";
+    for (var i = 0; i < options.length; i++) {
+        html += "<div class='option' onclick='checkAnswer(this)'>" + options[i] + "</div>";
+    }
+
+    document.getElementById("answers").innerHTML = html;
+}
+
+function checkAnswer(el) {
+    var selected = el.innerHTML;
+
+    if (selected === correctAnswer) {
+        el.classList.add("correct");
+        document.getElementById("result").innerHTML = "✅ Đúng!";
+    } else {
+        el.classList.add("wrong");
+        document.getElementById("result").innerHTML = "❌ Sai! Đáp án: " + correctAnswer;
+    }
+
+    document.getElementById("explain").innerHTML =
+        "💡 " + current.en + " = " + current.vi;
+
+    setTimeout(nextQuestion, 1500);
+}
+</script>
+
+</body>
+</html>
